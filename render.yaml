@@ -2,6 +2,19 @@ services:
   - type: web
     name: shine-more
     runtime: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: SHINE_MORE_DATA_DIR
+        value: /var/data/.shine-more
+    disk:
+      name: shine-more-data
+      mountPath: /var/data
+      sizeGB: 1
+services:
+  - type: web
+    name: shine-more
+    runtime: docker
     plan: free
     healthCheckPath: /
     envVars:
