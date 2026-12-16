@@ -193,11 +193,15 @@
     }
   });
 
-  checkSavedLicense().then(valid => {
+  if (location.hostname.endsWith('.github.io') || location.hostname === 'github.io') {
+    showApp();
+  } else {
+    checkSavedLicense().then(valid => {
     if (valid) showApp();
     else showGate();
-  }).catch(error => {
-    status.textContent = 'Sunucuya bağlanılamadı: ' + error.message;
-    showGate();
-  });
+    }).catch(error => {
+      status.textContent = 'Sunucuya bağlanılamadı: ' + error.message;
+      showGate();
+    });
+  }
 })();
