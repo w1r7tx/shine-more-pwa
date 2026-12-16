@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SHINE MORE">
+  <meta name="description" content="SHINE MORE MEDYA yayıncı ve mesaj yönetim paneli">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/shine-192.png">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <title>SHINE MORE — Creator Desk</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section id="licenseGate" class="license-gate" hidden>
+    <div class="license-card">
+      <div class="login-brand">
+        <div class="login-logo" role="img" aria-label="SHINE MORE" style="width:56px;height:56px;min-width:56px;max-width:56px;flex-basis:56px;overflow:hidden;background:#20152f url('./logo.png') center/cover no-repeat"></div>
+        <div><div class="brand-name">SHINE <span>MORE</span></div><div class="brand-sub">CREATOR MANAGEMENT</div></div>
+      </div>
+      <div class="login-tabs" role="tablist" aria-label="Giriş türü">
+        <button id="licenseTab" class="login-tab active" type="button" role="tab" aria-selected="true">Kullanıcı</button>
+        <button id="adminTab" class="login-tab" type="button" role="tab" aria-selected="false">Yönetici</button>
+      </div>
+      <section id="licenseLogin">
+        <h1>Hoş geldin</h1>
+        <p>Sana verilen erişim anahtarını gir ve paneline geç.</p>
+        <label class="field-label" for="licenseInput">Erişim anahtarı</label>
+        <div class="password-row"><input id="licenseInput" class="field" autocomplete="off" placeholder="SM-XXXXXX-XXXXXX-XXXXXX-XXXXXX"><span class="input-key">K</span></div>
+        <button id="activateBtn" class="btn btn-primary btn-wide" type="button">Panele giriş yap <b>→</b></button>
+        <div id="licenseStatus" class="status" role="status">Bu uygulama için geçerli bir anahtar gerekli.</div>
+      </section>
+      <section id="adminPanel" class="admin-panel" hidden>
+        <h1>Yönetici paneli</h1>
+        <p>Key oluştur, aktif keyleri izle ve erişimi iptal et.</p>
+        <label class="field-label" for="adminInput">Yönetici anahtarı</label>
+        <div class="password-row"><input id="adminInput" class="field" type="password" autocomplete="off" placeholder="Admin anahtarını gir"><button id="adminEye" class="input-eye" type="button" aria-label="Şifreyi göster">◉</button></div>
+        <button id="adminLogin" class="btn btn-secondary btn-wide" type="button">Yönetici olarak giriş <b>→</b></button>
+        <div id="adminStatus" class="status" role="status">Yönetici anahtarı sunucu tarafında doğrulanır.</div>
+        <div id="adminWorkspace" hidden>
+          <div class="admin-workspace-head"><div><span>TOPLAM KEY</span><strong id="adminLicenseCount">0</strong></div><div><span>AKTİF</span><strong id="adminActiveCount">0</strong></div></div>
+          <button id="adminCreate" class="btn btn-primary btn-wide" type="button">Yeni tek cihazlık key oluştur</button>
+          <div id="adminKeyOutput" class="admin-key-output" hidden></div>
+          <div class="admin-list-head"><b>Keyler</b><span>Son durum</span></div>
+          <ul id="adminLicenseList" class="admin-license-list"></ul>
+        </div>
+      </section>
+    </div>
+  </section>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell" hidden>
+    <header class="topbar" id="home">
+      <div class="brand-lockup">
+        <div class="brand-logo"><img src="./logo.png" alt="SHINE MORE"></div>
+        <div class="brand-copy"><div class="brand-name">SHINE <span>MORE</span></div><div class="brand-sub">CREATOR MANAGEMENT</div></div>
+      </div>
+      <div class="topbar-actions"><div class="online-chip"><i></i> SİSTEM AKTİF</div><button id="menuOpenBtn" class="menu-open-btn" type="button" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div>
+    </header>
+
+    <section id="introView" class="intro-view app-view active" data-view="home">
+      <div class="intro-mark"><img src="./logo.png" alt="SHINE MORE"></div>
+      <span class="eyebrow">SHINE MORE MEDYA</span>
+      <h1>Yorum yönetim sistemi</h1>
+      <p>Yayıncı profillerini sırala, mesajlarını hazırla ve tüm işlem durumunu tek yerden yönet.</p>
+      <button class="btn btn-primary intro-button" type="button" data-open-menu>Menüyü aç <b>→</b></button>
+      <div class="intro-meta"><span>SHINE MORE MEDYA</span><span>CREATOR MANAGEMENT</span></div>
+    </section>
+
+    <section class="overview-section app-view" data-view="overview" aria-label="Genel durum">
+      <div class="section-top"><div><span class="eyebrow muted-eyebrow">GENEL BAKIŞ</span><h2>Bugünkü durum</h2></div><span class="live-tag"><i></i> CANLI TAKİP</span></div>
+      <div class="stats-grid">
+        <article class="stat stat-main"><div class="stat-icon purple-icon">◎</div><span>TOPLAM YAYINCI</span><strong id="totalCount">0</strong><small>Listedeki profiller</small></article>
+        <article class="stat"><div class="stat-icon blue-icon">➜</div><span>SIRADAKİ</span><strong id="positionCount">0/0</strong><small>İşlem sırası</small></article>
+        <article class="stat"><div class="stat-icon green-icon">✓</div><span>TAMAMLANAN</span><strong id="sentCount">0</strong><small>İşaretlenen profil</small></article>
+        <article class="stat"><div class="stat-icon amber-icon">✉</div><span>MESAJ HAVUZU</span><strong id="messageCount">0</strong><small>Hazır mesaj</small></article>
+      </div>
+      <div class="progress-card"><div class="progress-head"><div><b>Genel ilerleme</b><span>Listenin tamamlanma durumu</span></div><strong id="progressPercent">%0</strong></div><div class="progress-track"><div id="progressFill" class="progress-fill"></div></div></div>
+    </section>
+
+    <div id="status" class="status app-view" data-view="overview" role="status"><span class="status-symbol">✦</span><span id="statusText">Hazır. Yayıncılarını ekleyerek başlayabilirsin.</span><button class="status-close" type="button" aria-label="Bildirimi kapat" onclick="this.parentElement.classList.add('status-hidden')">×</button></div>
+
+    <section class="panel section-panel app-view" data-view="publishers" id="publishers">
+      <div class="panel-heading"><div class="heading-icon">01</div><div><span class="eyebrow muted-eyebrow">LİSTENİ OLUŞTUR</span><h2>Yayıncı listesi</h2></div><span class="heading-side">PROFİL YÖNETİMİ</span></div>
+      <label class="field-label" for="profilesInput">TikTok kullanıcı adları veya profil bağlantıları</label>
+      <textarea id="profilesInput" class="field profiles-field" spellcheck="false" autocapitalize="off" placeholder="@kullanici1&#10;@kullanici2&#10;https://www.tiktok.com/@kullanici3"></textarea>
+      <div class="field-bottom"><span id="validityText">Henüz profil eklenmedi</span><span class="field-tip">Her satıra 1 profil</span></div>
+      <button id="loadQueueBtn" class="btn btn-primary btn-wide" type="button"><span>✦</span> PROFİL SIRASINI OLUŞTUR <b>↗</b></button>
+      <div class="interval-setting">
+        <label for="rotationSecondsInput">Geçiş süresi</label>
+        <div><input id="rotationSecondsInput" class="field" type="number" min="5" max="300" step="1" value="10"><span>sn</span></div>
+      </div>
+    </section>
+
+    <section class="panel current-panel app-view" data-view="current" id="current">
+      <div class="current-topline"><div class="eyebrow">ŞİMDİKİ İŞLEM</div><span id="statePill" class="state-pill">BEKLİYOR</span></div>
+      <div class="rotation-card" id="rotationCard">
+        <div class="rotation-copy">
+          <span class="rotation-dot"></span>
+          <div><b>OTOMATİK SIRA</b><small id="rotationText">Başlatıldığında 10 saniye sonra değişir</small></div>
+        </div>
+        <strong id="rotationCountdown">10 sn</strong>
+      </div>
+      <div class="current-title-row"><div><h2>Şu anki yayıncı</h2><p>İşlem sırasındaki aktif profilin</p></div><div class="current-avatar">@</div></div>
+      <div class="current-profile" id="currentProfile">Henüz sıra başlatılmadı</div>
+      <div class="message-box"><div class="message-label"><span>GÖNDERİLECEK MESAJ</span><span id="messageNumber">0/0</span></div><div id="messagePreview" class="message-preview">Mesaj önizlemesi burada görünecek.</div></div>
+      <div class="action-grid two">
+        <button id="copyBtn" class="btn btn-primary" type="button"><span>▣</span> Mesajı kopyala</button>
+        <button id="anotherBtn" class="btn btn-secondary" type="button"><span>⟳</span> Başka mesaj</button>
+      </div>
+      <div class="action-grid two">
+        <button id="openBtn" class="btn btn-ghost" type="button"><span>↗</span> TikTok profilini aç</button>
+        <button id="nextBtn" class="btn btn-success" type="button"><span>✓</span> Gönderdim · Sonraki</button>
+      </div>
+      <div class="action-grid two compact-actions"><button id="pauseBtn" class="btn btn-minor" type="button" disabled>Ⅱ Duraklat</button><button id="resetBtn" class="btn btn-minor" type="button">↻ Sıfırla</button></div>
+      <div class="helper-note"><span>ⓘ</span> Mesajı TikTok'ta kendin yapıştırıp gönder. Ardından “Gönderdim · Sonraki” ile ilerle.</div>
+    </section>
+
+    <section class="panel section-panel app-view" data-view="messages" id="messages">
+      <div class="panel-heading"><div class="heading-icon pink-heading">02</div><div><span class="eyebrow muted-eyebrow">KİŞİSELLEŞTİR</span><h2>Mesaj havuzu</h2></div><span class="heading-side">ŞABLONLAR</span></div>
+      <div class="message-pool-intro"><div class="pool-icon">✉</div><p>Hazır mesajlarını buraya ekle. Her profilde sıradaki mesaj otomatik seçilir.</p></div>
+      <label class="field-label" for="messagesInput">Mesajların <span>· Her satıra bir mesaj</span></label>
+      <textarea id="messagesInput" class="field messages-field" spellcheck="false" placeholder="Merhaba, DM kutunuza bakar mısınız?&#10;İçerikleriniz çok güzel! Size bir teklif gönderdik."></textarea>
+      <div class="field-bottom"><span>Mesajlara kullanıcı adı otomatik eklenmez.</span><span class="field-tip">Hazır mesajlar</span></div>
+      <button id="saveMessagesBtn" class="btn btn-secondary btn-wide" type="button"><span>✓</span> MESAJLARI KAYDET</button>
+    </section>
+
+    <section id="completedPanel" class="panel section-panel completed-panel app-view" data-view="history" hidden>
+      <div class="panel-heading"><div class="heading-icon green-heading">✓</div><div><span class="eyebrow muted-eyebrow">TAMAMLANANLAR</span><h2>İşlemi biten yayıncılar</h2></div><span id="completedHeadingCount" class="heading-side">0 KİŞİ</span></div>
+      <ul id="completedList" class="completed-list"></ul>
+    </section>
+
+    <section class="panel section-panel app-view" data-view="history" id="history">
+      <div class="panel-heading"><div class="heading-icon blue-heading">03</div><div><span class="eyebrow muted-eyebrow">AKTİVİTE</span><h2>Son işlemler</h2></div><span class="heading-side">SON 5 KAYIT</span></div>
+      <ul id="logList" class="log-list"><li>Sistem hazır.</li></ul>
+    </section>
+
+    <footer class="app-footer app-view" data-view="overview"><div class="footer-brand">SHINE <span>MORE</span></div><div>CREATOR MANAGEMENT SYSTEM</div><small>İlerlemen bu cihazda saklanır.</small></footer>
+  </main>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+  <aside id="appSidebar" class="app-sidebar" aria-label="Uygulama menüsü" aria-hidden="true">
+    <div class="sidebar-head">
+      <div class="brand-lockup"><div class="brand-logo"><img src="./logo.png" alt="SHINE MORE"></div><div class="brand-copy"><div class="brand-name">SHINE <span>MORE</span></div><div class="brand-sub">KONTROL PANELİ</div></div></div>
+      <button id="menuCloseBtn" class="menu-close-btn" type="button" aria-label="Menüyü kapat">×</button>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-item" type="button" data-view-target="overview"><span>◎</span><b>Genel görünüm</b></button>
+      <button class="sidebar-item" type="button" data-jump="current"><span>✦</span><b>Aktif işlem</b></button>
+      <button class="sidebar-item" type="button" data-jump="publishers"><span>◎</span><b>Yayıncılar</b></button>
+      <button class="sidebar-item" type="button" data-jump="messages"><span>✉</span><b>Mesaj havuzu</b></button>
+      <button class="sidebar-item" type="button" data-jump="history"><span>◷</span><b>Geçmiş</b></button>
+    </nav>
+    <div class="sidebar-support">
+      <span>DESTEK</span>
+      <a href="https://wa.me/905374265303?text=Merhaba%20Mert%2C%20destek%20almak%20istiyorum." target="_blank" rel="noopener"><b>Mert</b><small>+90 537 426 53 03 · WhatsApp</small></a>
+      <button id="adminAccessBtn" type="button"><b>Yönetici paneli</b><small>Keyleri yönet</small></button>
+    </div>
+  </aside>
+
+  <nav class="bottom-nav" aria-label="Ana menü" hidden>
+    <button class="nav-item active" type="button" data-jump="home"><span>⌂</span><small>Ana sayfa</small></button>
+    <button class="nav-item" type="button" data-jump="publishers"><span>◎</span><small>Yayıncılar</small></button>
+    <button class="nav-item nav-main" type="button" data-jump="current"><span>✦</span><small>Panel</small></button>
+    <button class="nav-item" type="button" data-jump="messages"><span>✉</span><small>Mesajlar</small></button>
+    <button class="nav-item" type="button" data-jump="history"><span>◷</span><small>Geçmiş</small></button>
+  </nav>
+  <aside id="quickController" class="quick-controller" hidden aria-label="Hızlı sıra kontrolü">
+    <button id="quickCollapse" class="quick-collapse" type="button" aria-label="Kontrolü küçült">–</button>
+    <div class="quick-profile">
+      <span>ŞİMDİ</span>
+      <b id="quickProfile">Henüz sıra yok</b>
+    </div>
+    <strong id="quickCountdown">10</strong>
+    <button id="quickOpen" class="quick-open" type="button">TikTok</button>
+  </aside>
+  <button id="backToAppBtn" class="back-to-app" type="button" hidden>Uygulamaya dön</button>
+  <script src="./license.js"></script>
+</body>
+</html>
